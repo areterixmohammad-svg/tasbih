@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Noor Tasbih</title>
+<meta name="claude:search" content="Noor Tasbih is a digital tasbih (dhikr) counter with swipe beads, a clicker and a ring view. Choose or add a dhikr, set a target, and track daily totals and streaks. Data stays on the device.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#102a2a;--mute:#5b7372;--acc:#0f766e;--bead:#d98a1f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081c1e;--card:#10302f;--ink:#eaf4f1;--mute:#93b1ad;--acc:#4fd1c0;--bead:#f0a93b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#081c1e;--card:#10302f;--ink:#eaf4f1;--mute:#93b1ad;--acc:#4fd1c0;--bead:#f0a93b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px Outfit,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+main{max-width:440px;margin:auto;padding:16px;display:grid;gap:14px;text-align:center}
+header,.row{display:flex;gap:8px;justify-content:space-between;align-items:center}
+h1{font-size:20px}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid transparent;border-radius:12px;padding:10px 12px;min-width:0}
+button{cursor:pointer}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+.row>*{flex:1}
+#ar{font:700 34px/1.8 Amiri,serif;direction:rtl}
+#tr,.mute{color:var(--mute);font-size:14px}
+#count{font-size:76px;font-weight:600;font-variant-numeric:tabular-nums}
+#stage{height:240px;display:grid;place-items:center;touch-action:none;cursor:pointer;border:0;background:none;padding:0;width:100%}
+#beads{position:relative;width:64px;height:240px;overflow:hidden}
+#beads:before{content:"";position:absolute;left:31px;top:0;bottom:0;width:2px;background:var(--mute)}
+#beads i{position:absolute;left:6px;width:52px;height:46px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe0a3,var(--bead) 45%,#6d3d05);transition:top .18s}
+#click{width:190px;height:220px;border-radius:90px 90px 70px 70px;background:var(--card);border:3px solid var(--acc);display:grid;place-items:center}
+#click b{font-size:40px;background:var(--bg);padding:6px 22px;border-radius:8px;font-variant-numeric:tabular-nums}
+#click span{width:80px;height:80px;border-radius:50%;background:var(--acc);display:block}
+#stage:active #click span{transform:scale(.92)}
+#ring{width:220px;height:220px;border-radius:50%;display:grid;place-items:center}
+#ring div{width:196px;height:196px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--mute)}
+[hidden]{display:none!important}
+#week{display:flex;gap:6px;height:80px;align-items:flex-end}
+#week div{flex:1;font-size:12px;color:var(--mute)}
+#week i{display:block;background:var(--acc);border-radius:4px;min-height:3px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Noor Tasbih</h1><div><button id="snd" aria-label="Sound"></button> <button id="theme">Theme</button></div></header>
+<select id="pick" aria-label="Choose dhikr"></select>
+<div><div id="ar" lang="ar"></div><div id="tr"></div></div>
+<div id="count" aria-live="polite">0</div>
+<div class="mute" id="info"></div>
+<button id="stage" aria-label="Count">
+ <div id="beads"></div>
+ <div id="click"><b id="lcd">0</b><span></span></div>
+ <div id="ring"><div>Tap to count</div></div>
+</button>
+<div class="row" id="styles"><button data-s="beads">Beads</button><button data-s="click">Clicker</button><button data-s="ring">Ring</button></div>
+<div class="row"><button id="undo">Undo</button><button id="reset">Reset</button><select id="target" aria-label="Target"><option>33</option><option>34</option><option>99</option><option>100</option><option>1000</option></select></div>
+<div class="row"><input id="name" placeholder="Your own dhikr"><button id="add" style="flex:0">Add</button></div>
+<div class="row"><span id="today"></span><span id="streak"></span><span id="total"></span></div>
+<div id="week"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const BASE=[["SubhanAllah","سُبْحَانَ اللَّهِ","Glory be to Allah",33],
+["Alhamdulillah","الْحَمْدُ لِلَّهِ","All praise is for Allah",33],
+["Allahu Akbar","اللَّهُ أَكْبَرُ","Allah is the Greatest",34],
+["La ilaha illallah","لَا إِلَٰهَ إِلَّا اللَّهُ","There is no god but Allah",100],
+["Astaghfirullah","أَسْتَغْفِرُ اللَّهَ","I seek forgiveness from Allah",100],
+["Salawat","اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ","O Allah, send blessings upon Muhammad",100]];
+let S={i:0,style:"beads",sound:false,theme:"",counts:{},targets:{},custom:[],days:{},total:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem("noor")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("noor",JSON.stringify(S))}catch(e){}};
+const list=()=>BASE.concat(S.custom.map(n=>[n,"","Custom dhikr",33]));
+const key=(d=new Date())=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+let shift=0,ac;
+const beads=[...Array(7)].map(()=>$("beads").appendChild(document.createElement("i")));
+function drawBeads(){beads.forEach((b,i)=>{const p=(i+shift)%7;b.style.transition=p?"":"none";b.style.top=(p*48-48+(p>3?30:0))+"px"})}
+function options(){$("pick").replaceChildren(...list().map((d,i)=>new Option(d[0],i)));$("pick").value=S.i}
+function draw(){
+ const d=list()[S.i],n=d[0],c=S.counts[n]||0,t=S.targets[n]||d[3],r=c&&c%t===0?t:c%t;
+ $("ar").textContent=d[1]||n;$("tr").textContent=d[2];
+ $("count").textContent=r;$("lcd").textContent=c;$("target").value=t;
+ $("info").textContent=`of ${t}, rounds done ${Math.floor(c/t)}, total ${c}`;
+ $("ring").style.background=`conic-gradient(var(--acc) ${r/t*360}deg,var(--card) 0)`;
+ for(const k of ["beads","click","ring"])$(k).hidden=S.style!==k;
+ for(const b of $("styles").children)b.setAttribute("aria-pressed",b.dataset.s===S.style);
+ $("snd").textContent=S.sound?"🔊":"🔇";
+ if(S.theme)document.documentElement.dataset.theme=S.theme;
+ let streak=0,i=S.days[key()]?0:1;while(S.days[key(ago(i++))])streak++;
+ $("today").textContent="Today "+(S.days[key()]||0);$("streak").textContent="Streak "+streak+"d";$("total").textContent="All "+S.total;
+ const w=[6,5,4,3,2,1,0].map(ago),max=Math.max(1,...w.map(x=>S.days[key(x)]||0));
+ $("week").innerHTML=w.map(x=>`<div><i style="height:${(S.days[key(x)]||0)/max*55}px"></i>${"SMTWTFS"[x.getDay()]}</div>`).join("");
+}
+function beep(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=520;g.gain.value=.08;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.04)}catch(e){}}
+function count(step){
+ const d=list()[S.i],n=d[0],c=(S.counts[n]||0)+step;if(c<0)return;
+ S.counts[n]=c;S.days[key()]=Math.max(0,(S.days[key()]||0)+step);S.total=Math.max(0,S.total+step);
+ if(step>0){const done=c%(S.targets[n]||d[3])===0;try{navigator.vibrate&&navigator.vibrate(done?[120,60,120]:20)}catch(e){}S.sound&&beep();shift++;drawBeads()}
+ save();draw();
+}
+let y=null;
+$("stage").onpointerdown=e=>{y=e.clientY;$("stage").setPointerCapture(e.pointerId)};
+$("stage").onpointerup=e=>{if(y===null)return;if(S.style!=="beads"||Math.abs(e.clientY-y)>=0)count(1);y=null};
+$("stage").onpointercancel=()=>y=null;
+$("stage").onclick=e=>{if(e.detail===0)count(1)};
+$("undo").onclick=()=>count(-1);
+let armed;
+$("reset").onclick=()=>{const b=$("reset");if(!armed){b.textContent="Tap again";armed=setTimeout(()=>{armed=0;b.textContent="Reset"},2000);return}clearTimeout(armed);armed=0;b.textContent="Reset";S.counts[list()[S.i][0]]=0;save();draw()};
+$("pick").onchange=e=>{S.i=+e.target.value;save();draw()};
+$("target").onchange=e=>{S.targets[list()[S.i][0]]=+e.target.value;save();draw()};
+$("styles").onclick=e=>{if(e.target.dataset.s){S.style=e.target.dataset.s;save();draw()}};
+$("add").onclick=()=>{const v=$("name").value.trim();if(!v||list().some(d=>d[0]===v))return;S.custom.push(v);S.i=list().length-1;$("name").value="";save();options();draw()};
+$("snd").onclick=()=>{S.sound=!S.sound;save();draw()};
+$("theme").onclick=()=>{const dark=S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;S.theme=dark?"light":"dark";save();draw()};
+if(!list()[S.i])S.i=0;
+options();drawBeads();draw();
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
