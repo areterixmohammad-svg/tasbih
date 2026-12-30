@@ -4,58 +4,76 @@
 <meta charset="utf-8">
 <title>Noor Tasbih</title>
 <meta name="claude:search" content="Noor Tasbih is a digital tasbih (dhikr) counter with swipe beads, a clicker and a ring view. Choose or add a dhikr, set a target, and track daily totals and streaks. Data stays on the device.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f766e">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f1;--card:#fff;--ink:#102a2a;--mute:#5b7372;--acc:#0f766e;--bead:#d98a1f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081c1e;--card:#10302f;--ink:#eaf4f1;--mute:#93b1ad;--acc:#4fd1c0;--bead:#f0a93b;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#081c1e;--card:#10302f;--ink:#eaf4f1;--mute:#93b1ad;--acc:#4fd1c0;--bead:#f0a93b;color-scheme:dark}
+:root{--bg:#f3f6f4;--card:#fff;--ink:#0d2624;--mute:#647b78;--acc:#0f766e;--soft:#dcefe9;--bead:#d98a1f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#071716;--card:#0f2826;--ink:#ecf6f3;--mute:#8fada8;--acc:#43c9b4;--soft:#163b36;--bead:#f0a93b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#071716;--card:#0f2826;--ink:#ecf6f3;--mute:#8fada8;--acc:#43c9b4;--soft:#163b36;--bead:#f0a93b;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--ink);font:16px Outfit,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
-main{max-width:440px;margin:auto;padding:16px;display:grid;gap:14px;text-align:center}
-header,.row{display:flex;gap:8px;justify-content:space-between;align-items:center}
-h1{font-size:20px}
-button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid transparent;border-radius:12px;padding:10px 12px;min-width:0}
-button{cursor:pointer}
-button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
-.row>*{flex:1}
-#ar{font:700 34px/1.8 Amiri,serif;direction:rtl}
-#tr,.mute{color:var(--mute);font-size:14px}
-#count{font-size:76px;font-weight:600;font-variant-numeric:tabular-nums}
-#stage{height:240px;display:grid;place-items:center;touch-action:none;cursor:pointer;border:0;background:none;padding:0;width:100%}
-#beads{position:relative;width:64px;height:240px;overflow:hidden}
-#beads:before{content:"";position:absolute;left:31px;top:0;bottom:0;width:2px;background:var(--mute)}
-#beads i{position:absolute;left:6px;width:52px;height:46px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe0a3,var(--bead) 45%,#6d3d05);transition:top .18s}
-#click{width:190px;height:220px;border-radius:90px 90px 70px 70px;background:var(--card);border:3px solid var(--acc);display:grid;place-items:center}
-#click b{font-size:40px;background:var(--bg);padding:6px 22px;border-radius:8px;font-variant-numeric:tabular-nums}
-#click span{width:80px;height:80px;border-radius:50%;background:var(--acc);display:block}
-#stage:active #click span{transform:scale(.92)}
-#ring{width:220px;height:220px;border-radius:50%;display:grid;place-items:center}
-#ring div{width:196px;height:196px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--mute)}
+main{max-width:440px;margin:auto;padding:14px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+.view{display:grid;gap:14px;text-align:center}
 [hidden]{display:none!important}
-#week{display:flex;gap:6px;height:80px;align-items:flex-end}
+header,.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+header{margin-bottom:14px}h1{font-size:21px}h2{font-size:22px}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:0;border-radius:14px;padding:11px 14px;min-width:0;cursor:pointer;box-shadow:0 2px 10px #0000000f}
+.row>*{flex:1}
+.hero{background:linear-gradient(145deg,#0f766e,#064e48);color:#fff;border-radius:26px;padding:16px}
+#ar{font:700 32px/1.8 Amiri,serif;direction:rtl}
+#tr{opacity:.8;font-size:14px}
+.mute{color:var(--mute);font-size:14px}
+#count{font-size:72px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+#stage{height:250px;width:100%;display:grid;place-items:center;touch-action:none;background:none;box-shadow:none;padding:0}
+#beads{position:relative;width:70px;height:250px;overflow:hidden}
+#beads:before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:var(--mute)}
+#beads i{position:absolute;left:9px;width:52px;height:46px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe0a3,var(--bead) 45%,#6d3d05);box-shadow:0 5px 9px #0004;transition:top .18s}
+#click{width:190px;height:230px;border-radius:95px 95px 70px 70px;background:linear-gradient(160deg,#14877d,#063f3a);display:grid;place-items:center;box-shadow:0 14px 30px #0005}
+#click b{font:600 38px monospace;background:#cfe8d5;color:#0b2b1c;padding:6px 20px;border-radius:10px}
+#click span{width:86px;height:86px;border-radius:50%;background:#f4f7f6;box-shadow:0 6px 0 #9fb8b3;display:block}
+#stage:active #click span{transform:translateY(5px);box-shadow:0 1px 0 #9fb8b3}
+#ring{width:240px;height:240px;border-radius:50%;display:grid;place-items:center}
+#ring div{width:208px;height:208px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--mute)}
+#styles{background:var(--soft);padding:4px;border-radius:18px}
+#styles button{background:none;box-shadow:none}
+#styles button[aria-pressed=true]{background:var(--card);color:var(--acc);font-weight:600}
+.item{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:16px;width:100%}
+.item b{display:block}.item .a{font:700 22px Amiri,serif;color:var(--acc)}
+.item[aria-current=true]{outline:2px solid var(--acc)}
+#tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 16px #0002}
+#tabs button{flex:1;background:none;box-shadow:none;font-size:13px;color:var(--mute);padding:6px}
+#tabs svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+#tabs button[aria-current=page]{color:var(--acc);background:var(--soft);font-weight:600}
+.stats>span{background:var(--card);border-radius:16px;padding:16px 4px;font-weight:600}
+#week{display:flex;gap:8px;height:110px;align-items:flex-end;background:var(--card);border-radius:18px;padding:14px}
 #week div{flex:1;font-size:12px;color:var(--mute)}
-#week i{display:block;background:var(--acc);border-radius:4px;min-height:3px}
+#week i{display:block;background:var(--acc);border-radius:6px;min-height:4px}
+#naf{text-align:left;line-height:1.6}#naf ol{padding-left:20px}
+#naf .dua{font:700 26px/2 Amiri,serif;direction:rtl;text-align:center;background:var(--soft);border-radius:18px;padding:10px}
 </style>
 </head>
 <body>
 <main>
 <header><h1>Noor Tasbih</h1><div><button id="snd" aria-label="Sound"></button> <button id="theme">Theme</button></div></header>
-<select id="pick" aria-label="Choose dhikr"></select>
-<div><div id="ar" lang="ar"></div><div id="tr"></div></div>
-<div id="count" aria-live="polite">0</div>
-<div class="mute" id="info"></div>
-<button id="stage" aria-label="Count">
- <div id="beads"></div>
- <div id="click"><b id="lcd">0</b><span></span></div>
- <div id="ring"><div>Tap to count</div></div>
-</button>
+<div class="view" id="v-home">
+<div class="hero"><div id="ar" lang="ar"></div><div id="tr"></div></div>
+<div id="count" aria-live="polite">0</div><div class="mute" id="info"></div>
+<button id="stage" aria-label="Count"><div id="beads"></div><div id="click"><b id="lcd">0</b><span></span></div><div id="ring"><div>Tap to count</div></div></button>
 <div class="row" id="styles"><button data-s="beads">Beads</button><button data-s="click">Clicker</button><button data-s="ring">Ring</button></div>
 <div class="row"><button id="undo">Undo</button><button id="reset">Reset</button><select id="target" aria-label="Target"><option>33</option><option>34</option><option>99</option><option>100</option><option>1000</option></select></div>
-<div class="row"><input id="name" placeholder="Your own dhikr"><button id="add" style="flex:0">Add</button></div>
-<div class="row"><span id="today"></span><span id="streak"></span><span id="total"></span></div>
-<div id="week"></div>
+</div>
+<div class="view" id="v-library" hidden><h2>Dhikr Library</h2><div class="row"><input id="name" placeholder="Apna zikr likhein"><button id="add" style="flex:0">Add</button></div><div class="view" id="lib"></div></div>
+<div class="view" id="v-nawafil" hidden><h2>Nawafil</h2>
+<button class="item" data-p="barat"><b>Shab-e-Barat</b>15 Shaban</button>
+<button class="item" data-p="meraj"><b>Shab-e-Meraj</b>27 Rajab</button>
+<button class="item" data-p="qadr"><b>Shab-e-Qadr</b>Ramzan</button></div>
+<div class="view" id="v-progress" hidden><h2>Aapki Progress</h2><div class="row stats"><span id="today"></span><span id="streak"></span><span id="total"></span></div><div id="week"></div></div>
+<section class="view" id="naf" hidden></section>
 </main>
+<nav id="tabs"><button data-p="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v8M8 12h8"/></svg>Counter</button><button data-p="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6"/></svg>Dhikr</button><button data-p="nawafil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg>Nawafil</button><button data-p="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Progress</button></nav>
 <script>
 const $=id=>document.getElementById(id);
 const BASE=[["SubhanAllah","سُبْحَانَ اللَّهِ","Glory be to Allah",33],
@@ -73,7 +91,7 @@ const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
 let shift=0,ac;
 const beads=[...Array(7)].map(()=>$("beads").appendChild(document.createElement("i")));
 function drawBeads(){beads.forEach((b,i)=>{const p=(i+shift)%7;b.style.transition=p?"":"none";b.style.top=(p*48-48+(p>3?30:0))+"px"})}
-function options(){$("pick").replaceChildren(...list().map((d,i)=>new Option(d[0],i)));$("pick").value=S.i}
+function options(){$("lib").replaceChildren(...list().map((d,i)=>{const b=document.createElement("button"),l=document.createElement("span"),t=document.createElement("b"),a=document.createElement("span");b.className="item";b.setAttribute("aria-current",i===S.i);t.textContent=d[0];l.append(t,d[2]);a.className="a";a.textContent=d[1];b.append(l,a);b.onclick=()=>{S.i=i;save();options();draw();location.hash="home"};return b}))}
 function draw(){
  const d=list()[S.i],n=d[0],c=S.counts[n]||0,t=S.targets[n]||d[3],r=c&&c%t===0?t:c%t;
  $("ar").textContent=d[1]||n;$("tr").textContent=d[2];
@@ -104,15 +122,30 @@ $("stage").onclick=e=>{if(e.detail===0)count(1)};
 $("undo").onclick=()=>count(-1);
 let armed;
 $("reset").onclick=()=>{const b=$("reset");if(!armed){b.textContent="Tap again";armed=setTimeout(()=>{armed=0;b.textContent="Reset"},2000);return}clearTimeout(armed);armed=0;b.textContent="Reset";S.counts[list()[S.i][0]]=0;save();draw()};
-$("pick").onchange=e=>{S.i=+e.target.value;save();draw()};
 $("target").onchange=e=>{S.targets[list()[S.i][0]]=+e.target.value;save();draw()};
 $("styles").onclick=e=>{if(e.target.dataset.s){S.style=e.target.dataset.s;save();draw()}};
-$("add").onclick=()=>{const v=$("name").value.trim();if(!v||list().some(d=>d[0]===v))return;S.custom.push(v);S.i=list().length-1;$("name").value="";save();options();draw()};
+$("add").onclick=()=>{const v=$("name").value.trim();if(!v||list().some(d=>d[0]===v))return;S.custom.push(v);S.i=list().length-1;$("name").value="";save();options();draw();location.hash="home"};
 $("snd").onclick=()=>{S.sound=!S.sound;save();draw()};
 $("theme").onclick=()=>{const dark=S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;S.theme=dark?"light":"dark";save();draw()};
 if(!list()[S.i])S.i=0;
 options();drawBeads();draw();
-if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+const NAF={
+barat:["Shab-e-Barat","15 Shaban ki raat","Is raat ki fazilat ki riwayaton ke darje par ulama mein ikhtilaf hai. Nawafil ki koi tadaad ya khaas tarika sahih hadith se muqarrar nahi.","أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","Main Allah se maafi maangta hoon aur usi ki taraf tauba karta hoon."],
+meraj:["Shab-e-Meraj","Aam taur par 27 Rajab ko manayi jati hai","Meraj ka waqia sach hai, lekin us ki tareekh yaqeeni nahi aur is raat ki koi khaas namaz sahih hadith se sabit nahi.","اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ","Aye Allah, Muhammad par rehmat bhej."],
+qadr:["Shab-e-Qadr","Ramzan ke aakhri ashre ki taaq raatein","Ise aakhri das dino ki taaq raaton mein talash karein (Bukhari 2017). Imaan aur sawab ki niyyat se qiyam par pichhle gunah maaf hone ki basharat hai (Bukhari 1901). Rakat ki koi khaas tadaad is raat ke liye muqarrar nahi.","اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","Aye Allah, Tu maaf karne wala hai, maafi ko pasand karta hai, mujhe maaf farma. (Tirmidhi 3513)"]};
+function page(){
+ const k=location.hash.slice(1),p=NAF[k],v=p?"naf":["library","nawafil","progress"].includes(k)?k:"home";
+ for(const x of ["home","library","nawafil","progress"])$("v-"+x).hidden=v!==x;
+ $("naf").hidden=!p;
+ for(const x of $("tabs").children)x.setAttribute("aria-current",x.dataset.p===(p?"nawafil":v)?"page":"false");
+ scrollTo(0,0);if(!p)return;
+ let n=0;try{n=+localStorage.getItem("naf-"+k+key())||0}catch(e){}
+ $("naf").innerHTML=`<button id="back">Wapas</button><h2>${p[0]}</h2><div class="mute">${p[1]}</div><p>${p[2]}</p><h3>2 rakat nafl ka tarika</h3><ol><li>Dil mein 2 rakat nafl ki niyyat karein.</li><li>Har rakat mein Surah Fatiha ke baad koi bhi surah padhein.</li><li>Ruku aur sajde itminan se karein, phir salam pherein.</li><li>Uske baad dua aur zikr karein.</li></ol><div class="dua" lang="ar">${p[3]}</div><p>${p[4]}</p><button id="rk">2 rakat mukammal (aaj: ${n*2} rakat)</button>`;
+ $("back").onclick=()=>{location.hash="nawafil"};
+ $("rk").onclick=()=>{try{localStorage.setItem("naf-"+k+key(),n+1)}catch(e){}page()};
+}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-p]");if(x)location.hash=x.dataset.p});
+onhashchange=page;page();
 </script>
 </body>
 </html>
