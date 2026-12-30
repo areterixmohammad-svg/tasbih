@@ -1,32 +1,12 @@
 {
-  "name": "Noor Tasbih",
-  "short_name": "Tasbih",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#071716",
-  "theme_color": "#0f766e",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "description": "Digital tasbih counter with swipe beads, a clicker and a ring view, a dhikr library, nawafil pages and daily progress.",
-  "id": "./",
-  "lang": "en",
+  "background_color": "#ffffff",
   "dir": "ltr",
-  "orientation": "portrait",
-  "categories": [
-    "lifestyle",
-    "utilities"
-  ]
+  "display": "standalone",
+  "name": "areterixmohammad-svg.github",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "areterixmohammad-svg.github",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "Digital tasbih counter with swipe beads, a clicker and a ring view, a dhikr library, nawafil pages and daily progress."
 }
